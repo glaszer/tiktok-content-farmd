@@ -1,0 +1,2 @@
+ADMIN_TOKEN=replace_with_a_long_random_local_or_production_token
+ALLOWED_ORIGIN=http://localhost:5173

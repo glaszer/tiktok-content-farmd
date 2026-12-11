@@ -1,0 +1,85 @@
+name: Render demo video
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tcf-render-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render-and-store:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      TCF_WORKER_URL: ${{ secrets.TCF_WORKER_URL }}
+      TCF_ADMIN_TOKEN: ${{ secrets.TCF_ADMIN_TOKEN }}
+      VIDEO_PATH: renders/tcf-${{ github.run_id }}.mp4
+      OBJECT_KEY: renders/animals/${{ github.run_id }}.mp4
+
+    steps:
+      - name: Verify required repository secrets
+        shell: bash
+        run: |
+          for name in CLOUDFLARE_ACCOUNT_ID CLOUDFLARE_API_TOKEN TCF_WORKER_URL TCF_ADMIN_TOKEN; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Missing required repository secret: $name"
+              exit 1
+            fi
+          done
+
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22.19.0
+          cache: npm
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes ffmpeg
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate HyperFrames project
+        run: npx hyperframes check --strict video-engine/hyperframes
+
+      - name: Render MP4
+        run: |
+          mkdir -p renders
+          npx hyperframes render video-engine/hyperframes \
+            --output "$VIDEO_PATH" \
+            --workers 1 \
+            --quality draft \
+            --no-browser-gpu \
+            --low-memory-mode \
+            --strict
+          test -s "$VIDEO_PATH"
+
+      - name: Upload MP4 directly to private R2
+        run: >-
+          npx wrangler r2 object put "tiktok-content-farm-media/$OBJECT_KEY"
+          --config cloudflare/wrangler.jsonc --remote --file "$VIDEO_PATH" --content-type video/mp4
+          --cache-control "private, no-store" --force
+
+      - name: Register video in D1
+        env:
+          IDEMPOTENCY_KEY: render-${{ github.run_id }}
+        run: |
+          test -n "$TCF_WORKER_URL"
+          test -n "$TCF_ADMIN_TOKEN"
+          curl --fail-with-body --silent --show-error \
+            --request POST "${TCF_WORKER_URL%/}/api/media/register-render" \
+            --header "Authorization: Bearer $TCF_ADMIN_TOKEN" \
+            --header "Content-Type: application/json" \
+            --header "Idempotency-Key: $IDEMPOTENCY_KEY" \
+            --data-binary "{\"object_key\":\"$OBJECT_KEY\",\"niche\":\"animals\"}"

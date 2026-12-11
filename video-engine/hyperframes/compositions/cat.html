@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="../vendor/gsap.min.js"></script>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      #cat-art { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .cat-wrap { position: absolute; width: 500px; height: 600px; left: 155px; top: 830px; transform-origin: 50% 90%; }
+      .cat-shadow { position: absolute; left: 50px; bottom: 12px; width: 390px; height: 76px; border-radius: 50%; background: rgba(0,0,0,.34); filter: blur(18px); }
+      .tail { position: absolute; width: 240px; height: 250px; right: 12px; bottom: 115px; border: 47px solid #dcae78; border-left-color: transparent; border-bottom-color: transparent; border-radius: 50%; transform: rotate(34deg); filter: drop-shadow(0 13px 8px rgba(0,0,0,.2)); }
+      .body { position: absolute; left: 76px; bottom: 35px; width: 340px; height: 320px; border-radius: 48% 52% 43% 45%; background: linear-gradient(145deg,#f1c995,#c68d5e 78%); box-shadow: inset -24px -28px 0 rgba(95,54,37,.12),0 25px 45px rgba(0,0,0,.24); }
+      .belly { position: absolute; left: 92px; bottom: 22px; width: 155px; height: 205px; border-radius: 52%; background: rgba(255,229,194,.72); transform: rotate(-8deg); }
+      .head { position: absolute; left: 74px; top: 80px; width: 355px; height: 300px; border-radius: 48% 48% 45% 45%; background: linear-gradient(135deg,#f5d4a7,#d79f6e 80%); box-shadow: inset -18px -16px 0 rgba(95,54,37,.10),0 22px 38px rgba(0,0,0,.23); }
+      .ear { position: absolute; top: -36px; width: 112px; height: 150px; background: #d99f6e; clip-path: polygon(50% 0,100% 100%,0 100%); }
+      .ear.left { left: 20px; transform: rotate(-15deg); } .ear.right { right: 18px; transform: rotate(15deg); }
+      .ear::after { content: ""; position: absolute; width: 62px; height: 88px; left: 25px; top: 39px; background: #c97879; clip-path: polygon(50% 0,100% 100%,0 100%); }
+      .eye { position: absolute; top: 130px; width: 22px; height: 31px; background: #29233a; border-radius: 50%; box-shadow: 0 0 0 5px rgba(255,255,255,.12); }
+      .eye.left { left: 105px; } .eye.right { right: 105px; }
+      .eye-shine { position: absolute; left: 5px; top: 4px; width: 7px; height: 8px; border-radius: 50%; background: #fff; }
+      .muzzle { position: absolute; left: 114px; top: 173px; width: 128px; height: 82px; border-radius: 50%; background: #f8dfc3; }
+      .nose { position: absolute; top: 176px; left: 164px; width: 26px; height: 18px; border-radius: 50% 50% 65% 65%; background: #bd727b; }
+      .mouth { position: absolute; left: 166px; top: 192px; width: 24px; height: 18px; border-bottom: 4px solid #513c45; border-radius: 0 0 50% 50%; }
+      .whiskers { position: absolute; top: 190px; width: 78px; height: 4px; background: rgba(91,65,58,.55); border-radius: 4px; }
+      .whiskers.left { left: 26px; transform: rotate(7deg); box-shadow: 0 24px 0 rgba(91,65,58,.42); }
+      .whiskers.right { right: 26px; transform: rotate(-7deg); box-shadow: 0 24px 0 rgba(91,65,58,.42); }
+      .paw { position: absolute; width: 105px; height: 116px; background: linear-gradient(145deg,#f5d2a6,#d99f6e); border-radius: 50% 50% 45% 45%; box-shadow: inset -10px -9px 0 rgba(95,54,37,.1); }
+      .paw.left { left: 70px; bottom: 0; transform: rotate(-10deg); } .paw.right { right: 55px; bottom: 0; transform: rotate(12deg); }
+      .paw.touch { position: absolute; z-index: 5; right: -5px; top: 270px; width: 110px; height: 112px; opacity: 0; transform: rotate(-35deg); }
+      .clip { will-change: transform, opacity; }
+    </style>
+  </head>
+  <body>
+    <div id="cat-art" data-composition-id="cat-art" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+      <div id="cat-character" class="cat-wrap clip" data-start="0" data-duration="10">
+        <div class="tail"></div><div class="body"><div class="belly"></div></div>
+        <div class="head">
+          <div class="ear left"></div><div class="ear right"></div>
+          <div class="eye left"><i class="eye-shine"></i></div><div class="eye right"><i class="eye-shine"></i></div>
+          <div class="muzzle"></div><div class="nose"></div><div class="mouth"></div>
+          <div class="whiskers left"></div><div class="whiskers right"></div>
+        </div>
+        <div class="paw left"></div><div class="paw right"></div>
+        <div id="touchPaw" class="paw touch"></div>
+        <div class="cat-shadow"></div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#cat-character", { y: -16, duration: .45, repeat: 3, yoyo: true, ease: "sine.inOut" }, 1.55);
+      tl.fromTo("#touchPaw", { opacity: 0, x: -50, y: 45, rotation: -40 }, { opacity: 1, x: 0, y: 0, rotation: -14, duration: .38, ease: "back.out(2)" }, 5.45);
+      window.__timelines["cat-art"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

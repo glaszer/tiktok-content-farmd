@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Tiny Tales — The Little Door</title>
+    <script src="vendor/gsap.min.js"></script>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b1020; }
+      body { color: #fff; font-family: Arial, "Segoe UI", sans-serif; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; isolation: isolate; }
+      .backdrop { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 34%, rgba(111,83,196,.52), transparent 42%), radial-gradient(ellipse at 12% 77%, rgba(41,125,132,.27), transparent 36%), linear-gradient(155deg,#101a35 0%,#17152f 52%,#0a1727 100%); }
+      .grain { position: absolute; inset: 0; opacity: .13; background-image: radial-gradient(rgba(255,255,255,.32) .7px, transparent .7px); background-size: 13px 13px; }
+      .orb { position: absolute; border-radius: 50%; filter: blur(2px); opacity: .55; }
+      .orb.one { width: 420px; height: 420px; left: -130px; top: 250px; background: radial-gradient(circle,rgba(113,93,211,.34),transparent 70%); }
+      .orb.two { width: 520px; height: 520px; right: -220px; bottom: 210px; background: radial-gradient(circle,rgba(63,181,172,.24),transparent 70%); }
+      .stars { position: absolute; inset: 0; pointer-events: none; }
+      .star { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #fff0c1; box-shadow: 0 0 18px 5px rgba(255,226,167,.42); opacity: .7; }
+      .topline { position: absolute; top: 106px; left: 0; width: 100%; text-align: center; color: #b9b8d8; font-size: 25px; font-weight: 700; letter-spacing: .34em; text-transform: uppercase; }
+      .hook { position: absolute; top: 210px; left: 70px; width: 940px; text-align: center; font-size: 92px; line-height: .98; font-weight: 900; letter-spacing: -.055em; text-transform: uppercase; text-shadow: 0 12px 36px rgba(0,0,0,.28); }
+      .hook span { color: #ffe0a3; }
+      .subtitle { position: absolute; top: 425px; left: 115px; width: 850px; text-align: center; font-size: 34px; line-height: 1.28; font-weight: 500; color: #d0d1e9; letter-spacing: .01em; }
+      .floor { position: absolute; z-index: 0; left: 0; right: 0; bottom: 0; height: 550px; background: linear-gradient(180deg,transparent,rgba(4,12,24,.28) 22%,rgba(4,11,20,.84)); pointer-events: none; }
+      .halo { position: absolute; width: 670px; height: 670px; left: 205px; top: 650px; border-radius: 50%; border: 2px solid rgba(220,213,255,.12); box-shadow: 0 0 100px rgba(139,111,221,.16),inset 0 0 90px rgba(139,111,221,.11); }
+      .composition-host { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      .caption { position: absolute; z-index: 2; left: 100px; right: 100px; top: 535px; text-align: center; font-size: 54px; font-weight: 800; line-height: 1.08; letter-spacing: -.035em; color: #fff8ed; text-shadow: 0 5px 28px rgba(0,0,0,.28); opacity: 0; }
+      .caption em { color: #ffe0a3; font-style: normal; }
+      .sparkle { position: absolute; z-index: 2; width: 24px; height: 24px; background: #fff1c9; clip-path: polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%); opacity: 0; }
+      .cta { position: absolute; z-index: 3; left: 110px; right: 110px; bottom: 160px; text-align: center; color: #d4d5ed; font-size: 34px; font-weight: 650; letter-spacing: .01em; opacity: 0; }
+      .end-pill { position: absolute; z-index: 3; bottom: 92px; left: 375px; width: 330px; padding: 17px 22px; border: 2px solid rgba(255,225,176,.45); border-radius: 999px; text-align: center; color: #ffe3af; font-size: 23px; font-weight: 750; letter-spacing: .22em; text-transform: uppercase; opacity: 0; }
+      .clip { will-change: transform, opacity; }
+    </style>
+  </head>
+  <body>
+    <main id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+      <div class="backdrop"></div><div class="orb one"></div><div class="orb two"></div><div class="grain"></div>
+      <div class="stars" aria-hidden="true">
+        <i class="star" style="left:125px;top:610px"></i><i class="star" style="left:885px;top:540px"></i>
+        <i class="star" style="left:790px;top:300px"></i><i class="star" style="left:250px;top:980px"></i>
+        <i class="star" style="left:920px;top:1190px"></i><i class="star" style="left:160px;top:1390px"></i>
+        <i class="star" style="left:720px;top:1480px"></i><i class="star" style="left:440px;top:710px"></i>
+      </div>
+      <div class="topline">Tiny Tales · Episode 01</div>
+      <h1 id="hook" class="hook clip" data-start="0" data-duration="3.1">THE TINIEST<br/><span>SECRET DOOR</span></h1>
+      <p id="opening" class="subtitle clip" data-start="0" data-duration="3.1">was definitely not made for paws.</p>
+      <div class="halo"></div>
+      <div id="door" class="composition-host clip" data-composition-id="door-host" data-composition-src="compositions/door.html" data-start="3" data-duration="7"></div>
+      <div id="cat" class="composition-host clip" data-composition-id="cat-host" data-composition-src="compositions/cat.html" data-start="0" data-duration="10"></div>
+      <div id="captionOne" class="caption clip" data-start="3.05" data-duration="3.7">It opened<br/><em>all by itself…</em></div>
+      <div id="fish" class="composition-host clip" data-composition-id="fish-host" data-composition-src="compositions/fish.html" data-start="7.2" data-duration="2.8"></div>
+      <i id="sparkle-one" class="sparkle clip" data-start="7.25" data-duration="2.75" style="left:300px;top:980px"></i>
+      <i id="sparkle-two" class="sparkle clip" data-start="7.25" data-duration="2.75" style="left:710px;top:970px"></i>
+      <i id="sparkle-three" class="sparkle clip" data-start="7.25" data-duration="2.75" style="left:555px;top:870px"></i>
+      <div id="captionTwo" class="caption clip" data-start="7.25" data-duration="2.75">A <em>snack portal?!</em></div>
+      <div id="cta" class="cta clip" data-start="8.4" data-duration="1.6">Would your cat go in?</div>
+      <div id="endPill" class="end-pill clip" data-start="8.6" data-duration="1.4">Part Two?</div>
+      <div class="floor"></div>
+    </main>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#hook", { opacity: 0, y: 80, scale: .88 }, { opacity: 1, y: 0, scale: 1, duration: .72, ease: "back.out(1.5)" }, .12);
+      tl.fromTo("#opening", { opacity: 0, y: 35 }, { opacity: 1, y: 0, duration: .5, ease: "power2.out" }, .72);
+      tl.fromTo("#cat", { opacity: 0, y: 130, scale: .82, rotation: -7 }, { opacity: 1, y: 0, scale: 1, rotation: 0, duration: .8, ease: "back.out(1.3)" }, .65);
+      tl.to("#cat", { y: -16, duration: .45, repeat: 3, yoyo: true, ease: "sine.inOut" }, 1.55);
+      tl.to("#hook", { opacity: 0, y: -35, duration: .35, ease: "power2.in" }, 2.55);
+      tl.to("#opening", { opacity: 0, y: -20, duration: .3 }, 2.6);
+      tl.fromTo("#door", { opacity: 0, x: 155, scaleY: .86 }, { opacity: 1, x: 0, scaleY: 1, duration: .7, ease: "power3.out" }, 3.0);
+      tl.fromTo("#captionOne", { opacity: 0, y: 42 }, { opacity: 1, y: 0, duration: .45, ease: "power2.out" }, 3.35);
+      tl.to("#cat", { x: 120, scale: 1.03, duration: 1.1, ease: "power2.inOut" }, 4.0);
+      tl.to("#captionOne", { opacity: 0, y: -25, duration: .25 }, 6.85);
+      tl.fromTo("#fish", { opacity: 0, scale: .35 }, { opacity: 1, scale: 1, duration: .8, ease: "power2.out" }, 7.1);
+      tl.fromTo("#sparkle-one", { opacity: 0, scale: .1, rotation: 0 }, { opacity: 1, scale: 1, rotation: 90, duration: .5, ease: "back.out(2)" }, 7.35);
+      tl.fromTo("#sparkle-two", { opacity: 0, scale: .1, rotation: 0 }, { opacity: 1, scale: 1, rotation: 90, duration: .5, ease: "back.out(2)" }, 7.47);
+      tl.fromTo("#sparkle-three", { opacity: 0, scale: .1, rotation: 0 }, { opacity: 1, scale: 1, rotation: 90, duration: .5, ease: "back.out(2)" }, 7.59);
+      tl.fromTo("#captionTwo", { opacity: 0, y: 35, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .48, ease: "back.out(1.3)" }, 7.8);
+      tl.fromTo("#cta", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .35 }, 8.45);
+      tl.fromTo("#endPill", { opacity: 0, scale: .9 }, { opacity: 1, scale: 1, duration: .3 }, 8.72);
+      tl.to("#cat", { rotation: -3, scale: 1.06, duration: .42, yoyo: true, repeat: 1, ease: "sine.inOut" }, 8.65);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

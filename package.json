@@ -1,0 +1,39 @@
+{
+  "name": "tiktok-content-farm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloud-first AI short-video production platform",
+  "engines": {
+    "node": ">=22.19.0",
+    "npm": ">=10.0.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "check": "npm run check --workspaces --if-present && node --experimental-strip-types -e \"Promise.all([import('./cloudflare/src/contracts.ts'), import('./cloudflare/src/index.ts'), import('./packages/contracts/src/index.ts'), import('./packages/providers/src/triklz.ts'), import('./packages/providers/src/workers-ai.ts')]).then(() => console.log('TYPESCRIPT_MODULE_LOAD_OK'))\"",
+    "test": "node --experimental-strip-types --test",
+    "video:check": "hyperframes check --strict video-engine/hyperframes",
+    "preflight": "node scripts/deployment-preflight.mjs",
+    "video:render:demo": "hyperframes render video-engine/hyperframes --output renders/demo-cat-secret-door.mp4 --workers 1 --quality draft --no-browser-gpu --low-memory-mode --strict",
+    "dev": "wrangler dev --local --config cloudflare/wrangler.jsonc",
+    "deploy": "wrangler deploy --config cloudflare/wrangler.jsonc",
+    "d1:local": "wrangler d1 migrations apply tiktok-content-farm --local --config cloudflare/wrangler.jsonc",
+    "d1:remote": "wrangler d1 migrations apply tiktok-content-farm --remote --config cloudflare/wrangler.jsonc"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261209.1",
+    "hyperframes": "0.8.158",
+    "typescript": "5.9.3",
+    "wrangler": "4.173.1"
+  },
+  "allowScripts": {
+    "workerd@1.20261208.1": true,
+    "esbuild@0.25.12": true
+  },
+  "dependencies": {
+    "gsap": "3.14.2"
+  }
+}

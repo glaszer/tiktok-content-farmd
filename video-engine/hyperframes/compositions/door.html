@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="../vendor/gsap.min.js"></script>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      #door-art { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .doorway { position: absolute; width: 410px; height: 730px; left: 570px; top: 760px; border-radius: 205px 205px 20px 20px; background: linear-gradient(110deg,#241d3e,#473966 52%,#171a37); border: 7px solid rgba(236,215,175,.32); box-shadow: 0 0 0 18px rgba(7,12,29,.34),0 34px 95px rgba(0,0,0,.45); transform-origin: left center; }
+      .door-inset { position: absolute; inset: 25px; border-radius: 180px 180px 10px 10px; border: 3px solid rgba(244,220,179,.25); background: linear-gradient(120deg,rgba(255,255,255,.05),transparent 40%),#221d3c; }
+      .door-lines { position: absolute; left: 55px; right: 55px; top: 230px; bottom: 42px; border: 2px solid rgba(236,215,175,.23); border-radius: 14px; }
+      .knob { position: absolute; right: 38px; top: 375px; width: 24px; height: 24px; border-radius: 50%; background: #ffe0a3; box-shadow: 0 0 22px #ffcf79; }
+      .door-glow { position: absolute; inset: 0; border-radius: inherit; opacity: 0; background: linear-gradient(90deg,transparent,rgba(255,227,170,.22),transparent); }
+      .clip { will-change: transform, opacity; }
+    </style>
+  </head>
+  <body>
+    <div id="door-art" data-composition-id="door-art" data-start="0" data-duration="7" data-width="1080" data-height="1920">
+      <div id="door-panel" class="doorway clip" data-start="0" data-duration="7">
+        <div class="door-inset"></div><div class="door-lines"></div><div class="knob"></div><div id="doorGlow" class="door-glow"></div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#door-panel", { rotationY: -26, x: -12, duration: .7, ease: "power2.inOut" }, 3.1);
+      tl.to("#doorGlow", { opacity: 1, duration: .45 }, 3.35);
+      window.__timelines["door-art"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

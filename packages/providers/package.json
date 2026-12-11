@@ -1,0 +1,12 @@
+{
+  "name": "@tcf/providers",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./triklz": "./src/triklz.ts"
+  },
+  "scripts": {
+    "check": "node --experimental-strip-types --check src/triklz.ts && node --experimental-strip-types --check src/workers-ai.ts"
+  }
+}

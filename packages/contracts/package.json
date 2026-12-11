@@ -1,0 +1,12 @@
+{
+  "name": "@tcf/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "check": "node --experimental-strip-types --check src/index.ts"
+  }
+}
