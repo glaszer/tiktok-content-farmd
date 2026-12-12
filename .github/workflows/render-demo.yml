@@ -29,7 +29,7 @@ jobs:
       - name: Verify required repository secrets
         shell: bash
         run: |
-          for name in CLOUDFLARE_ACCOUNT_ID R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY TCF_WORKER_URL TCF_ADMIN_TOKEN; do
+          for name in CLOUDFLARE_ACCOUNT_ID AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY TCF_WORKER_URL TCF_ADMIN_TOKEN; do
             if [ -z "${!name}" ]; then
               echo "::error::Missing required repository secret: $name"
               exit 1
