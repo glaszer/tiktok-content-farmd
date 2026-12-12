@@ -16,7 +16,10 @@ jobs:
     timeout-minutes: 35
     env:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      AWS_EC2_METADATA_DISABLED: "true"
       TCF_WORKER_URL: ${{ secrets.TCF_WORKER_URL }}
       TCF_ADMIN_TOKEN: ${{ secrets.TCF_ADMIN_TOKEN }}
       VIDEO_PATH: renders/tcf-${{ github.run_id }}.mp4
@@ -26,7 +29,7 @@ jobs:
       - name: Verify required repository secrets
         shell: bash
         run: |
-          for name in CLOUDFLARE_ACCOUNT_ID CLOUDFLARE_API_TOKEN TCF_WORKER_URL TCF_ADMIN_TOKEN; do
+          for name in CLOUDFLARE_ACCOUNT_ID R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY TCF_WORKER_URL TCF_ADMIN_TOKEN; do
             if [ -z "${!name}" ]; then
               echo "::error::Missing required repository secret: $name"
               exit 1
@@ -67,9 +70,9 @@ jobs:
 
       - name: Upload MP4 directly to private R2
         run: >-
-          npx wrangler r2 object put "tiktok-content-farm-media/$OBJECT_KEY"
-          --config cloudflare/wrangler.jsonc --remote --file "$VIDEO_PATH" --content-type video/mp4
-          --cache-control "private, no-store" --force
+          aws s3 cp "$VIDEO_PATH" "s3://tiktok-content-farm-media/$OBJECT_KEY"
+          --endpoint-url "https://${CLOUDFLARE_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          --content-type video/mp4 --cache-control "private, no-store" --no-guess-mime-type
 
       - name: Register video in D1
         env:

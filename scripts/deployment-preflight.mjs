@@ -63,9 +63,9 @@ const renderWorkflowPath = resolve(workflowDir, "render-demo.yml");
 const renderWorkflow = existsSync(renderWorkflowPath) ? readFileSync(renderWorkflowPath, "utf8") : "";
 const manualOnly = renderWorkflow.includes("workflow_dispatch:") && !/^\s{2}schedule:/m.test(renderWorkflow);
 check("Render workflow is manual-only", manualOnly, manualOnly ? "workflow_dispatch; no schedule" : "manual-only trigger missing or schedule detected");
-const renderWiring = ["r2 object put", "--config cloudflare/wrangler.jsonc", "register-render", "CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN", "TCF_WORKER_URL", "TCF_ADMIN_TOKEN"]
+const renderWiring = ["aws s3 cp", "r2.cloudflarestorage.com", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "register-render", "CLOUDFLARE_ACCOUNT_ID", "TCF_WORKER_URL", "TCF_ADMIN_TOKEN"]
   .every((value) => renderWorkflow.includes(value));
-check("Render upload and registration wiring", renderWiring, renderWiring ? "R2 upload, Worker registration and required secret names present" : "workflow wiring incomplete");
+check("Render upload and registration wiring", renderWiring, renderWiring ? "Scoped R2 S3 upload, Worker registration and required secret names present" : "workflow wiring incomplete");
 const actionsPinned = renderWorkflow.includes("actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683")
   && renderWorkflow.includes("actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020");
 check("GitHub Actions are commit-pinned", actionsPinned, actionsPinned ? "checkout and setup-node use immutable commit references" : "one or more third-party actions are not pinned to reviewed commits");
